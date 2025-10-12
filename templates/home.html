@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Hospital Management System
+{% endblock %}
+
+{% block style %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+<nav>
+        <div class="container main-nav flex">
+            <a href="#" class="logo">
+                <img src="{{ url_for('static', filename='images/MeduraHealthcare.png') }}">
+            </a>
+            <div class="nav-links">
+                <ul class="flex">
+                    <li><a href="#" class="hover secondary-button">Sign in</a></li>
+                    <li><a href="#" class="hover primary-button">Sign up</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header>
+        <div class="container header-section flex">
+            <div class="left">
+                <h1>Guiding You on Your Path to Wellness</h1>
+                <p>From prevention and diagnosis to treatment and recovery, we are with you every step of the way.</p>
+                <a href="#" class="primary-button button-2">Sign Up</a>
+            </div>
+            <div class="right">
+                <img src="{{ url_for('static', filename='images/MeduraBanner.png')}}">
+            </div>
+        </div>
+    </header>
+{% endblock %}
