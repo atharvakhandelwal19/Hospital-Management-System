@@ -15,6 +15,12 @@ login_manager.init_app(app)
 login_manager.login_view = 'login'
 
 
+class User(UserMixin, db.Model):
+    id = db.Coloumn(db.Integer, primary_key = True, auto_increment = True)
+    username = db.Coloumn(db.String(100), nullable = False, unique = True)
+    password = db.Coloumn(db.String(100), nullable = False)
+    role = db.Coloumn(db.string(20), nullable = False, default='patient')
+
 
 
 @app.route('/')
