@@ -16,10 +16,23 @@ login_manager.login_view = 'login'
 
 
 class User(UserMixin, db.Model):
+    __tablename__ = 'user'
     id = db.Coloumn(db.Integer, primary_key = True, auto_increment = True)
     username = db.Coloumn(db.String(100), nullable = False, unique = True)
     password = db.Coloumn(db.String(100), nullable = False)
     role = db.Coloumn(db.string(20), nullable = False, default='patient')
+
+class Patient(db.Model):
+    __tablename__ = 'patient'
+    id = db.Coloumn(db.Integer, db.ForeignKey('user.id'), primary_key = True)
+    age = db.Coloumn(db.Integer)
+    gender = db.Coloumn(db.String(10))
+    phone = db.String(15)
+
+class Doctor(db.Model):
+    __tablename__ = 'doctor'
+    id = db.Coloumn(db.Integer, db.ForeignKey('user.id'), primary_key = True)
+    specialization = db.Co
 
 
 
