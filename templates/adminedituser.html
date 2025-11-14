@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{%block title%}
+Sign Up
+{%endblock%}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/editpatientprofile.css') }}">
+{% endblock %}
+
+{%block content%}
+<div class="container form-container">
+    <form action="{{url_for('adminedituser', id = patient.id)}}" method="post">
+        <h2>Edit Patient's Details</h2>
+        <label for="username">New Username for {{patient.name}}</label>
+        <input id="username" name="username" value="{{ user.username | default('')}}" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter new Password"  required>
+        <div class="buttons">
+        <button type="submit" class="primary-button">Submit</button>
+        </div>
+    </form>
+
+</div>
+{%endblock%}
+
+

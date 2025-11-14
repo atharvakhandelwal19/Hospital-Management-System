@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{%block title%}
+Sign Up
+{%endblock%}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/createnewdepartment.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/globalflash.css') }}">
+{% endblock %}
+
+{%block content%}
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+  {% for category, message in messages %}
+    <div class="flash-message {{ category }}">
+        <input type="checkbox" id="close-{{ loop.index }}" class="close-check">
+        
+        <span class="flash-text">{{ message }}</span> 
+        
+        <label for="close-{{ loop.index }}" class="close-btn">&times;</label>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+<div class="container form-container">
+    <form action="/createnewdepartment" method="post">
+        <h2>Create Department</h2>
+
+        <label for="name">Name</label>
+        <input id="name" name="name" placeholder="New Department Name" required>
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" placeholder="Description of the Department">
+        <div class="buttons">
+        <button type="submit" class="primary-button">Submit</button>
+        <a href="/dashboard" class="primary-button" id="logout-btn">Cancel</a>
+        </div>
+    </form>
+
+</div>
+{%endblock%}

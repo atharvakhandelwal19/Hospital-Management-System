@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Roboto:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-text-color: #424242;
+    --secondary-text-color : #757575;
+    --accent-color : #2962FF;
+    --secondary-accent-color : #003699;
+    --hover-color : #E0F2F7;
+    --padding-inline-section : 20px
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;
+}
+
+a{
+    text-decoration: none;
+    display: inline-block;
+    color: #424242;
+}
+
+.container{
+    max-width: 600px;
+    margin: auto;
+    padding: 15px 20px;
+}
+
+.primary-button{
+    background-color: var(--accent-color);
+    border-radius: 6px;
+    font-weight: 500;
+    color: white !important;
+    padding: 12px 24px;
+    box-shadow: 0 0 2px var(--secondary-text-color);
+    transition: 0.1s ease-out;
+}
+
+.primary-button:hover{
+    background-color: var(--secondary-accent-color);
+}
+
+#logout-btn{
+    background-color: #f61111;
+}
+
+#logout-btn:hover{
+    background-color: #ad0000;
+}
+
+.card{
+    box-shadow: 0 0 2px var(--secondary-text-color);;
+    padding: 12px 24px;
+    margin: 10px 0px;
+    border-radius: 6px;
+}
+
+

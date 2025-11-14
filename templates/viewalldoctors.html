@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static', filename=('css/viewalldoctors.css'))}}">
+    <title>All Doctors</title>
+</head>
+<body>
+<div class="container">
+    <div class="back">
+        <a style="align-items: flex-end;" href="{{url_for('dashboard')}}" class="primary-button">Back</a>
+    </div>
+    <div class="dep">
+        <h1>Doctor's List</h1>
+        <div class="searchbox">
+            <form method="GET" action="{{url_for('viewalldoctors')}}">
+                <input type="text" name="search" placeholder="Enter Doctor's Name or id" value="{{ query or ''}}">
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+         </div>
+    {% if doctor %}
+        {% for i in doctor %}
+        <div class="dep-card">
+            <div class="dep-name">{{ i.name }}</div>
+            <div>
+                <a href="{{ url_for('adminupdatedoctor',id = i.id) }}" class="primary-button">Edit</a>
+                <a href="{{url_for('admindeleteuser', id = i.doctor_id)}}" class="primary-button" id="logout-btn">Delete</a>
+                <a href="{{url_for('blacklist', id = i.doctor_id)}}" class="primary-button" id="blacklist">Blacklist</a>
+            </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <div class="card"><p>No Doctors Available</p></div>
+    {% endif %}
+</div> 
+</body>
+</html>

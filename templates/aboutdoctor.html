@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aboutdoctor.css') }}">
+</head>
+<body>
+    <div class="container box">
+        <div class="detailprofile">
+            <div class="detail">
+                <h2>{{doctor.name}}</h2>
+                <p>{{doctor.qualification}}</p>
+                <p>{{doctor.experience}} Year's Experience</p>
+            </div>
+            <div class="profile"><img src="{{ url_for('static', filename='images/doctorprofile.jpg') }}"></div>
+        </div>
+        <div class="para">
+            <p>{{doctor.about}}</p>
+        </div>
+        <div class="l-btn">
+            <a href="" class="primary-button" >Check Avaibility</a>
+            <a href="{{url_for('dashboard')}}" class="primary-button">Go Back</a>
+        </div>
+    </div>
+</body>
+</html>

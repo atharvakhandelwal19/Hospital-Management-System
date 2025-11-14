@@ -6,19 +6,38 @@ Sign Up
 
 {% block style %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/registerlogin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/globalflash.css') }}">
 {% endblock %}
 
 {%block content%}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+  {% for category, message in messages %}
+    <div class="flash-message {{ category }}">
+        <input type="checkbox" id="close-{{ loop.index }}" class="close-check">
+        
+        <span class="flash-text">{{ message }}</span> 
+        
+        <label for="close-{{ loop.index }}" class="close-btn">&times;</label>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+</div>
 <div class="container form-container">
     <form action="/login" method="post">
         <h2>Sign In</h2>
         <label for="username">Username</label>
-        <input id="username" name="username">
+        <input id="username" name="username" required>
         <label for="password">Password</label>
-        <input id="password" name="password" type="password">
+        <input id="password" name="password" type="password" required>
         <button type="submit" class="primary-button">Login</button>
     </form>
-    <a href="#">Don't have an Account yet? Register</a>
+    <a href="/register">Don't have an Account yet? Register</a>
 </div>
 {%endblock%}
 

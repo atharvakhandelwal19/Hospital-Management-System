@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aboutdoctor.css') }}">
+</head>
+<body>
+    <div class="container box">
+        <div class="detailprofile">
+            <div class="detail">
+                <h2>{{ patient.name }}</h2>
+                <p>{{ patient.gender }}</p>
+                <p>Contact:  {{patient.phone}}</p>
+                <p>{{patient.address}}</p> 
+            </div>
+            <div class="profile"><img src="{{ url_for('static', filename='images/patientprofile.png') }}"></div>
+        </div>
+        <div>
+            <h2>Patient History</h2>
+            {% if patient.histories %}
+            {% for history in patient.histories %}
+                <div class="card">
+                    <div style="margin-bottom: 15px;"> 
+                        <h2><strong>Department:</strong> {{ history.doctor.department.name }}</h2>
+                        <h4>Visit on: {{ history.dateofupdate.strftime('%d/%m/%Y') }}</h4>
+                        <p><strong>Visit Type:</strong> {{ history.visit_type }}</p>  
+                        <p><strong>Test Done:</strong> {{ history.test_done }}</p>
+                        <p><strong>Diagnosis:</strong> {{ history.diagnosis }}</p>
+                        <p><strong>Prescription:</strong> {{ history.prescription }}</p>
+                        <p><strong>Medicines:</strong> {{ history.medicines }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+            {% else %}
+            <p>No History is Available for this Patient</p>
+            {% endif %}
+        </div>
+        <div class="l-btn">
+            <a href="{{url_for('dashboard')}}" class="primary-button">Go Back</a>
+        </div>
+    </div>
+</body>
+</html>

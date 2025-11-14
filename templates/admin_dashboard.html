@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/globalflash.css') }}">
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+  {% for category, message in messages %}
+    <div class="flash-message {{ category }}">
+        <input type="checkbox" id="close-{{ loop.index }}" class="close-check">
+        
+        <span class="flash-text">{{ message }}</span> 
+        
+        <label for="close-{{ loop.index }}" class="close-btn">&times;</label>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+    <div class="navbar">
+        <div class="container nav">
+            <h1>Welcome, {{user.username}}</h1>
+            <div class="nav-links">
+                <a href="/logout" class="primary-button" id="logout-btn">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container search">
+        <h2>Search Users</h2>
+        <form action="{{ url_for('dashboard')}}" method="GET">
+            <input type="text" name="search" placeholder="doctor, patient, department" value="{{ query or ''}}">
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+    </div>
+    <div class="container">
+        <div style="display: flex; justify-content:space-between; margin-bottom:10px">
+            <h1>Registered Doctors</h1>
+            <a href="/addnewdoctor" class="primary-button" id="history-btn">Add New Doctor</a>
+        </div>
+         {% if doctor %}
+            <div class="dep">
+                {% for i in doctor %}
+                <div class="dep-card">
+                    <div class="dep-name">{{ i.name }}</div>
+                    <div>
+                        <a href="{{ url_for('adminupdatedoctor',id = i.id) }}" class="primary-button">Edit</a>
+                        <a href="{{url_for('admindeleteuser', id = i.doctor_id)}}" class="primary-button" id="logout-btn">Delete</a>
+                        <a href="{{url_for('blacklist', id = i.doctor_id)}}" class="primary-button" id="blacklist">Blacklist</a>
+                    </div>
+                </div>
+                {% endfor %}
+                <a href="{{url_for('viewalldoctors')}}" class="primary-button" id="dep_a">View All ({{doctor_all|length}} Doctors)</a>
+            </div>
+        {% else %}
+            <div class="card"><p>No Doctors Available</p></div>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <h1>Registered Patients</h1>
+        {% if patient %}
+        <div class="dep">
+            {% for i in patient %}
+            <div class="dep-card">
+                <div class="dep-name">{{ i.name }}</div>
+                <div>
+                    <a href="{{url_for('adminedituser', id = i.id)}}" class="primary-button">Edit</a>
+                    <a href="{{url_for('admindeleteuser', id = i.patient_id)}}" class="primary-button" id="logout-btn">Delete</a>
+                    <a href="{{url_for('blacklist', id = i.patient_id)}}" class="primary-button" id="blacklist">Blacklist</a>
+                </div>
+            </div>
+            {% endfor %}
+            <a href="{{url_for('viewallpatients')}}" class="primary-button" id="dep_a">View All ({{patient_all|length}} Patients)</a>
+        </div>
+        {% else %}
+        <div class="card"><p>No Patient has Registered Yet</p></div>
+        {% endif %}
+    </div>
+    <div class="container">
+        <h1>Upcoming Appointments</h1>
+        {% if appointment %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Patient Name</th>
+                    <th>Doctor Name</th>
+                    <th>Department</th>
+                    <th>Patient History</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in appointment %}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{i.patient.name}}</td>
+                    <td>{{i.doctor.name}}</td>
+                    <td>{{i.doctor.department.name}}</td>
+                    <td><a href="{{url_for('mypatienthistory', id = i.patient_id)}}" class="primary-button" id="history-btn">View</a></td>
+                </tr>
+                {% endfor %}
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td> <a href="{{url_for('viewallappointments')}}" class="primary-button" id="dep_a">View All ({{appointment_all|length}} Appointments)</a> </td>
+                </tr>
+            </tbody>
+        </table>
+        {% else %}
+        <div class="card"><p>No Appointment has been scheduled</p></div>
+        {% endif %}
+    </div>
+    <div class="container">
+        <div class="department">
+        <h1>Departments</h1>
+        <a href="/createnewdepartment" class="primary-button">Create New Department</a>
+        </div>
+        <div class="dep">
+            {% if department %}
+                {% for i in department %}
+                        <div class="dep-card">
+                            <div class="dep-name">{{i.name}}</div>
+                            <a href="{{url_for('aboutdepartment', dep_id = i.id )}}" class="primary-button">View Details</a>
+                        </div>
+                {% endfor %}
+            {% else %}
+                <p>No Departments Yet</p>
+            {% endif %}
+                
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{%block title%}
+Sign Up
+{%endblock%}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/addnewdoctor.css') }}">
+{% endblock %}
+
+{%block content%}
+<div class="container form-container">
+    <form action="/addnewdoctor" method="post">
+        <h2>Add New Doctor</h2>
+        <label for="username">Username</label>
+        <input id="username" name="username" placeholder="Allot a Username" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Allot a Password" required>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Doctor's Name" required>
+        <label for="department">Department</label>
+            <select name="department" id="department" required>
+                {% if department %}
+                <option value="">Choose the Department</option>
+                {% for i in department %}
+                    <option value="{{ i.id }}">{{ i.name }}</option>
+                {% endfor %}
+                {% else %}
+                <p>No Departments</p>
+                {% endif %}
+            </select>
+        <div class="qualificationandexperience">
+            <div class="form-group">
+                <label for="qualification">Qualification</label>
+                <input type="text" id="qualification" name="qualification" placeholder="Qualification">
+            </div>
+            <div class="form-group">
+                <label for="experience">Experience</label>
+                    <select name="experience" id="experience">
+                    <option value="">0</option>
+                    {% for i in range(1, 30) %}
+                    <option value="{{i}}">{{i}}</option>
+                    {% endfor %}
+                    <option value="30+">30+</option>
+                </select>
+            </div>
+        </div>
+        <label for="about">About the Doctor</label>
+        <input type="text" id="about" name="about" placeholder="Give a Brief Description of the Doctor">
+        <div class="buttons">
+        <button type="submit" class="primary-button">Submit</button>
+        <a href="/dashboard" class="primary-button" id="logout-btn">Cancel</a>
+        </div>
+    </form>
+
+</div>
+{%endblock%}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{%block title%}
+Sign Up
+{%endblock%}
+
+{% block style %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/addnewdoctor.css') }}">
+{% endblock %}
+
+{%block content%}
+<div class="container form-container">
+    <form action="{{url_for('adminupdatedoctor', id=id)}}" method="post">
+        <h2>Update {{doctor.name}}'s Profile</h2>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" value="{{doctor.name | default('')}}">
+        <label for="department">Department</label>
+            <select name="department" id="department" required>
+                {% if department %}
+                <option value="">Choose the Department</option>
+                {% for i in department %}
+                    <option value="{{ i.id }}">{{ i.name }}</option>
+                {% endfor %}
+                {% else %}
+                <p>No Departments</p>
+                {% endif %}
+            </select>
+        <div class="qualificationandexperience">
+            <div class="form-group">
+                <label for="qualification">Qualification</label>
+                <input type="text" id="qualification" name="qualification" value="{{doctor.qualification}}">
+            </div>
+            <div class="form-group">
+                <label for="experience">Experience</label>
+                    <select name="experience" id="experience" required>
+                    <option value="">0</option>
+                    {% for i in range(1, 30) %}
+                    <option value="{{i}}">{{i}}</option>
+                    {% endfor %}
+                    <option value="30+">30+</option>
+                </select>
+            </div>
+        </div>
+        <label for="about">About the Doctor</label>
+        <input type="text" id="about" name="about" value="{{doctor.about}}">
+        <div class="buttons">
+        <button type="submit" class="primary-button">Submit</button>
+        <a href="/dashboard" class="primary-button" id="logout-btn">Cancel</a>
+        </div>
+    </form>
+
+</div>
+{%endblock%}

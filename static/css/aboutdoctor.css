@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Roboto:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-text-color: #424242;
+    --secondary-text-color : #757575;
+    --accent-color : #2962FF;
+    --secondary-accent-color : #003699;
+    --hover-color : #E0F2F7;
+    --padding-inline-section : 20px
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f2f5; 
+    min-height: 90vh;
+}
+
+a{
+    text-decoration: none;
+    display: inline-block;
+    color: #424242;
+}
+
+
+.container{
+    max-width: 1180px;
+    margin: auto;
+    padding: 15px 20px;
+}
+
+
+.primary-button{
+    background-color: var(--accent-color);
+    border-radius: 6px;
+    font-weight: 500;
+    color: white !important;
+    padding: 12px 24px;
+    box-shadow: 0 0 2px var(--secondary-text-color);
+    transition: 0.1s ease-out;
+}
+
+.primary-button:hover{
+    background-color: var(--secondary-accent-color);
+}
+
+#logout-btn{
+    background-color: #f61111;
+}
+
+#logout-btn:hover{
+    background-color: #ad0000;
+}
+
+#history-btn{
+    background-color: green;
+}
+
+#history-btn:hover{
+    background-color: #014f01;
+}
+
+.box{
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px #0000001a;
+    width: 100%;
+    max-width: 600px;
+    
+}
+
+.detailprofile{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.profile{
+    width: 30%;
+}
+
+.detail{
+    width: 70%;
+}
+
+.profile img{
+    width: 125px;
+    border-radius: 50%;
+}
+
+.para{
+    margin-bottom: 35px;
+}
+
+.l-btn{
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.card{
+    box-shadow: 0 0 2px var(--secondary-text-color);;
+    padding: 12px 24px;
+    margin: 10px 0px;
+    border-radius: 6px;
+}

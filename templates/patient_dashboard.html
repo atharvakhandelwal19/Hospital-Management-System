@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/patient_dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/globalflash.css') }}">
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+  {% for category, message in messages %}
+    <div class="flash-message {{ category }}">
+        <input type="checkbox" id="close-{{ loop.index }}" class="close-check">
+        
+        <span class="flash-text">{{ message }}</span> 
+        
+        <label for="close-{{ loop.index }}" class="close-btn">&times;</label>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+    <div class="navbar">
+        <div class="container nav">
+            <h1>Welcome, {{user.patient_profile.name}}</h1>
+            <div class="nav-links">
+                <a href="{{ url_for('editpatientprofile')}}" class="primary-button">Edit Profile</a>
+                <a href="{{url_for('mypatienthistory', id = user.patient_profile.id)}}" class="primary-button" id="history-btn">History</a>
+                <a href="/logout" class="primary-button" id="logout-btn">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Departments</h1>
+        <div class="dep">
+            {% for i in department %}
+            <div class="dep-card">
+                <div class="dep-name">{{i.name}}</div>
+                <a href="{{ url_for('aboutdepartment', dep_id = i.id) }}" class="primary-button" id="history-btn">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="container">
+        <h1>Upcoming Appointments</h1>
+        {% if appointments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Doctor Name</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th> </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in appointments%}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ i.doctor.name }}</td>
+                        <td>{{ i.doctor.department.name }}</td>
+                        <td>{{ i.date }}</td>
+                        <td> {% if i.time_slot == 'morning' %} 
+                            08:00 - 12:00 am 
+                             {%else%}
+                             04:00 - 09:00 pm
+                             {% endif %}
+                        </td>
+                        <td><a href="{{url_for('patientcancelappointment',id=i.id)}}" class="primary-button" id="logout-btn">Cancel</a></td>
+                    </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="card"><p>No Appointments has been Booked by you so far</p></div>
+        {% endif %}
+    </div>
+</body>
+</html>

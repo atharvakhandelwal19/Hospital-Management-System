@@ -6,19 +6,41 @@ Sign Up
 
 {% block style %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/registerlogin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/globalflash.css') }}">
 {% endblock %}
 
 {%block content%}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+  {% for category, message in messages %}
+    <div class="flash-message {{ category }}">
+        <input type="checkbox" id="close-{{ loop.index }}" class="close-check">
+        <span class="flash-text">{{ message }}</span> 
+        <label for="close-{{ loop.index }}" class="close-btn">&times;</label>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
 <div class="container form-container">
     <form action="/register" method="post">
         <h2>Sign Up</h2>
         <label for="username">Username</label>
-        <input id="username" name="username">
+        <input id="username" name="username" required
+        minlength="5"
+        pattern="(?=.*\d).{5,}"
+        title="Username must be at least 5 characters and include a number.">
         <label for="password">Password</label>
-        <input id="password" name="password" type="password">
+        <input id="password" name="password" type="password" required
+        minlength="8"
+        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{8,}"
+        title="Must contain a digit, uppercase and lowercase letter, Min length=[8]">
         <button type="submit" class="primary-button">Register</button>
     </form>
-    <a href="#">Already Have and Account? Login</a>
+    <a href="{{url_for('login')}}">Already Have and Account? Login</a>
 </div>
 {%endblock%}
 

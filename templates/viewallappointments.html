@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static', filename=('css/viewalldoctors.css'))}}">
+    <title>All Doctors</title>
+</head>
+<body>
+<div class="container">
+    <div class="back">
+        <a style="align-items: flex-end;" href="{{url_for('dashboard')}}" class="primary-button">Back</a>
+    </div>
+    <div class="dep">
+        <h1>Upcoming Appointments</h1>
+        <div class="searchbox">
+            <form method="GET" action="{{url_for('viewallappointments')}}">
+                <input type="text" name="search" placeholder="Enter Doctor or Patient Name" value="{{ query or ''}}">
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+         </div>
+    {% if appointment %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Patient Name</th>
+                    <th>Doctor Name</th>
+                    <th>Department</th>
+                    <th>Patient History</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in appointment %}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{i.patient.name}}</td>
+                    <td>{{i.doctor.name}}</td>
+                    <td>{{i.doctor.department.name}}</td>
+                    <td><a href="{{url_for('mypatienthistory', id = i.patient_id)}}" class="primary-button" id="history-btn">View</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="card"><p>No Appointment has been scheduled</p></div>
+    {% endif %}
+    </div>
+</div> 
+</body>
+</html>

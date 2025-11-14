@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/provide_availability.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Book Appointment with Dr. {{ doctor.name }}</h2>
+        <form method="POST">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>08:00 - 12:00 am</th>
+                        <th>04:00 - 09:00 pm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in weekdates %}
+                    {% set avail = availabilities[d] %}
+                    <tr>
+                        <td>{{ d.strftime('%d/%m/%Y') }}</td>
+
+                        <!-- Morning slot -->
+                        <td>
+                            {% if avail %}
+                                {% if not avail.morning %}
+                                    {% if patient_bookings.get((d, 'morning')) %}
+                                        <!-- You booked it -->
+                                        <input type="checkbox" name="morning_{{ d }}" checked>
+                                    {% else %}
+                                        <!-- Someone else booked it -->
+                                        <input type="checkbox" disabled>
+                                    {% endif %}
+                                {% else %}
+                                    <input type="checkbox" name="morning_{{ d }}"
+                                           {% if patient_bookings.get((d, 'morning')) %}checked{% endif %}>
+                                {% endif %}
+                            {% else %}
+                                <input type="checkbox" disabled>
+                            {% endif %}
+                        </td>
+
+                        <!-- Evening slot -->
+                        <td>
+                            {% if avail %}
+                                {% if not avail.evening %}
+                                    {% if patient_bookings.get((d, 'evening')) %}
+                                        <input type="checkbox" name="evening_{{ d }}" checked>
+                                    {% else %}
+                                        <input type="checkbox" disabled>
+                                    {% endif %}
+                                {% else %}
+                                    <input type="checkbox" name="evening_{{ d }}"
+                                           {% if patient_bookings.get((d, 'evening')) %}checked{% endif %}>
+                                {% endif %}
+                            {% else %}
+                                <input type="checkbox" disabled>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit" class="primary-button" id="history-btn">Book</button>
+        </form>
+    </div>
+</body>
+</html>

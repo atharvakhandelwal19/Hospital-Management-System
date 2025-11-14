@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Roboto:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-text-color: #424242;
+    --secondary-text-color : #757575;
+    --accent-color : #2962FF;
+    --secondary-accent-color : #003699;
+    --hover-color : #E0F2F7;
+    --padding-inline-section : 20px
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-text-color);
+    background-color: #f0f2f5; 
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.primary-button{
+    background-color: var(--accent-color);
+    border-radius: 6px;
+    font-weight: 500;
+    color: white !important;
+    padding: 12px 24px;
+    box-shadow: 0 0 2px var(--secondary-text-color);
+    transition: 0.1s ease-out;
+}
+
+.primary-button:hover{
+    background-color: var(--secondary-accent-color);
+}
+
+.container{
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px #0000001a;
+    width: 100%;
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    box-shadow: 0px 0px 5px var(--primary-text-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+th, td{
+    padding: 12px 24px;
+    text-align: center;
+    border-bottom: 1px solid #dddddd;
+}
+
+thead tr{
+    background-color: #f9f9f9;
+}
+
+button{
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+#history-btn{
+    background-color: green;
+}
+
+#history-btn:hover{
+    background-color: #014f01;
+}

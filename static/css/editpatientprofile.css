@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Roboto:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-text-color: #424242;
+    --secondary-text-color : #757575;
+    --accent-color : #2962FF;
+    --secondary-accent-color : #003699;
+    --hover-color : #E0F2F7;
+    --padding-inline-section : 20px
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f2f5; 
+    min-height: 90vh;
+}
+
+a{
+    text-decoration: none;
+    display: inline-block;
+    color: #424242;
+}
+
+.primary-button{
+    background-color: var(--accent-color);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    border-radius: 6px;
+    font-weight: 500;
+    color: white !important;
+    padding: 12px 24px;
+    box-shadow: 0 0 2px var(--secondary-text-color);
+    transition: 0.1s ease-out;
+    font-weight: 500;
+}
+
+.primary-button:hover{
+    background-color: var(--secondary-accent-color);
+}
+
+
+.form-container {
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px #0000001a;
+    width: 100%;
+    max-width: 600px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 30px;
+    color: var(--primary-text-color);
+}
+
+
+form label {
+    margin-bottom: 8px;
+    font-weight: 400;
+    color: var(--primary-text-color);
+    margin-right: 5px;
+    font-size: 16px;
+}
+
+form input{
+    width: 100%;
+    padding: 12px 15px;
+    margin-right: 5px;
+    margin-bottom: 25px;
+    border: 1px solid var(--secondary-text-color);
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif; 
+    box-sizing: border-box; 
+    transition: 0.2s ease-in;
+    font-size: 14px;
+}
+
+form input:focus {
+    outline: none;
+    box-shadow: 0 0 5px #1919194d;
+}
+
+form .phoneandgender input{
+    width: 30%;
+}
+
+form select{
+    font-family: 'Poppins', sans-serif;
+    padding: 12px 10px;
+    width: 22%;
+    margin-right: 5px;
+    margin-bottom: 25px;
+    font-size: 15px;
+    font-weight: 400;
+    box-shadow: 0px 4px 12px #0000001a;
+}
+
+form .phoneandgender select:focus{
+    outline: none;
+}
+
+form .phoneandgender label{
+margin-bottom: 25px;
+}
+
+.phoneandgender{
+    gap: 8px;
+    display: flex;
+    align-items: center;
+}
+
+#logout-btn{
+    background-color: #f61111;
+    align-items: center;
+}
+
+#logout-btn:hover{
+    background-color: #ad0000;
+}
+
+button{
+    border: none;
+}
+.buttons{
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}

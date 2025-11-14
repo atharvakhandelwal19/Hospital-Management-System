@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mypatienthistory.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="main">
+            <h1>My History</h1>
+            <a href="/dashboard" class="primary-button">Back</a>
+        </div>
+        {% if doctorhistory %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Visit Number</th>
+                    <th>Patient Name</th>
+                    <th>Visit Type</th>
+                    <th>Test Done</th>
+                    <th>Diagnosis</th>
+                    <th>Prescription</th>
+                    <th>Medicines</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in doctorhistory %}
+                    <tr>
+                        <td>{{loop.index}}</td>
+                        <td>{{i.patient.name}}</td>
+                        <td>{{i.visit_type}}</td>
+                        <td>{{i.test_done}}</td>
+                        <td>{{i.diagnosis}}</td>
+                        <td>{{i.prescription}}</td>
+                        <td>{{i.medicines}}</td>
+                    </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="card">
+            <p>All Your History will be Available here</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
