@@ -149,7 +149,6 @@ def register():
 def login():
     if request.method=='GET':
         if current_user.is_authenticated:
-            flash('Account already Logged in', 'success')
             return redirect(url_for('dashboard'))
         return render_template('login.html')
     else:
@@ -201,7 +200,7 @@ def dashboard():
         patient_all = Patient.query.join(User, Patient.patient_id == User.id).filter(User.status == 'active').all()
         all_appointments = Appointment.query.filter(Appointment.date >= date.today()).order_by(Appointment.date.asc()).all()
         appointment_all = [a for a in all_appointments if a.doctor.user.status == 'active' and a.patient.user.status == 'active']
-        ###
+        ####
         if query:
             doctor = Doctor.query.join(User).filter(or_(Doctor.name.ilike(f"%{query}%"), User.username.ilike(f"%{query}%"))).all()
             patient = Patient.query.join(User).filter(or_(Patient.name.ilike(f"%{query}%"), User.username.ilike(f"%{query}%"))).all()
@@ -639,3 +638,4 @@ if __name__ == "__main__":
             db.session.add(admin)
             db.session.commit()
     app.run(debug=True)
+
