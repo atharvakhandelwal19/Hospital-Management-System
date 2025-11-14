@@ -44,18 +44,6 @@ a{
     padding: 15px 20px;
 }
 
-.nav{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-}
-
-.nav-links{
-    display: flex;
-    gap: 20px;
-    justify-content: end;
-}
 
 .primary-button{
     background-color: var(--accent-color);
